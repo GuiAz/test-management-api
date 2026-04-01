@@ -1,0 +1,9 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/testdb
+    username: postgres
+    password: memisGui
+
+  jpa:
+    hibernate:
+      ddl-auto: update

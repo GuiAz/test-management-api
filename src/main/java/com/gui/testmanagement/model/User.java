@@ -1,10 +1,13 @@
 package com.gui.testmanagement.model;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 
 @Entity
+@JsonPropertyOrder({"id", "nome", "email", "password"})
 @Table(name = "users")
 public class User {
 
@@ -46,6 +49,14 @@ public class User {
     }
 
     public User() {
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
     }
 
     public User(String nome, String email, String senha) {

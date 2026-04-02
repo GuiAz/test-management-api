@@ -4,6 +4,8 @@ import com.gui.testmanagement.model.User;
 import com.gui.testmanagement.service.UserService;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/users")
 public class UserController {
@@ -22,6 +24,21 @@ public class UserController {
     @GetMapping("/{id}")
     public User findUserById(@PathVariable Long id) {
         return userService.findById(id);
+    }
+
+    @GetMapping
+    public List<User> findAllUsers(User user) {
+        return userService.findAllUser(user);
+    }
+
+    @PutMapping("/{id}")
+    public User updateUser(@RequestBody User user, @PathVariable Long id) {
+        return userService.updateUser(user, id);
+    }
+
+    @DeleteMapping("/{id}")
+    public void deleteUser(@PathVariable Long id) {
+        userService.deleteUser(id);
     }
 
 }

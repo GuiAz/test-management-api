@@ -1,5 +1,7 @@
 package com.gui.testmanagement.service;
 
+import com.gui.testmanagement.DTO.UserRequestDTO;
+import com.gui.testmanagement.DTO.UserResponseDTO;
 import com.gui.testmanagement.model.User;
 import com.gui.testmanagement.repository.UserRepository;
 import org.springframework.stereotype.Service;
@@ -11,12 +13,25 @@ public class UserService {
 
     private final UserRepository userRepository;
 
+
     public UserService(UserRepository userRepository) {
         this.userRepository = userRepository;
     }
 
-    public User create(User user) {
-        return userRepository.save(user);
+    public UserResponseDTO create(UserRequestDTO userRequestDTO) {
+        User user = new User(
+                userRequestDTO.nome(),
+                userRequestDTO.email(),
+                userRequestDTO.password()
+        );
+
+        User savedUser = userRepository.save(user);
+
+        return new UserResponseDTO(
+                savedUser.getId(),
+                savedUser.getNome(),
+                savedUser.getEmail()
+        );
     }
 
     public User findById(Long id) {

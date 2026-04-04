@@ -1,7 +1,10 @@
 package com.gui.testmanagement.controller;
 
+import com.gui.testmanagement.DTO.UserRequestDTO;
+import com.gui.testmanagement.DTO.UserResponseDTO;
 import com.gui.testmanagement.model.User;
 import com.gui.testmanagement.service.UserService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -17,8 +20,8 @@ public class UserController {
     }
 
     @PostMapping
-    public User createUser(@RequestBody User user) {
-        return userService.create(user);
+    public UserResponseDTO createUser(@RequestBody @Valid UserRequestDTO userRequestDTO) {
+        return userService.create(userRequestDTO);
     }
 
     @GetMapping("/{id}")

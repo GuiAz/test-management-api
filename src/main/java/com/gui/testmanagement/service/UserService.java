@@ -18,7 +18,7 @@ public class UserService {
         this.userRepository = userRepository;
     }
 
-    public UserResponseDTO create(UserRequestDTO userRequestDTO) {
+    public UserResponseDTO createUser(UserRequestDTO userRequestDTO) {
         User user = new User(
                 userRequestDTO.nome(),
                 userRequestDTO.email(),
@@ -34,21 +34,43 @@ public class UserService {
         );
     }
 
-    public User findById(Long id) {
-        return userRepository.findById(id).orElse(null);
+    public UserResponseDTO findUserById(Long id) {
+        User savedUser = userRepository.findById(id).orElseThrow();
+        return new UserResponseDTO(
+                savedUser.getId(),
+                savedUser.getNome(),
+                savedUser.getEmail()
+        );
     }
 
-    public List<User> findAllUser(User users) {
-        return userRepository.findAll();
+    public List<UserResponseDTO> findAllUsers() {
+        List<User> savedUser = userRepository.findAll();
+
+        List<UserResponseDTO> lista = savedUser.stream()
+                .map(user -> new UserResponseDTO(
+                        user.getId(),
+                        user.getNome(),
+                        user.getEmail()
+                ))
+                .toList();
+        return lista;
     }
 
-    public User updateUser(User user, Long id) {
-        var usuarioEncontrado = userRepository.findById(id).orElseThrow();
-        usuarioEncontrado.setNome(user.getNome());
-        usuarioEncontrado.setEmail(user.getEmail());
-        usuarioEncontrado.setPassword(user.getPassword());
+    public UserResponseDTO updateUser(UserRequestDTO userRequestDTO, Long id) {
+        User user = userRepository.findById(id).orElseThrow();
 
-        return userRepository.save(usuarioEncontrado);
+        user.setNome(userRequestDTO.nome());
+        user.setEmail(userRequestDTO.email());
+        user.setPassword(userRequestDTO.password());
+
+        User savedUser = userRepository.save(user);
+
+        return new UserResponseDTO(
+                savedUser.getId(),
+                savedUser.getNome(),
+                savedUser.getEmail()
+        );
+
     }
 
     public void deleteUser(Long id) {
